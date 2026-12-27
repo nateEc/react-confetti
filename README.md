@@ -54,6 +54,8 @@ export default () => {
 | `gravity`            | `Number`                                                                                                   | 0.1                                                                                                                                                                                                                                                                                |                                                                       |
 | `initialVelocityX`   | `Number \| { min: Number, max: Number }`        | 4                                                                                                                                                                                                                                                                                  | Range of values between which confetti is emitted horizontally, positive numbers being rightward, and negative numbers being leftward. Giving a number `x` is equivalent to giving a range `{ min: -x, max: x }`.                             |
 | `initialVelocityY`   | `Number \| { min: Number, max: Number }`                                                                                                   | 10                                                                                                                                                                                                                                                                                 | Range of values between which confetti is emitted vertically, positive numbers being downward, and negative numbers being upward. Giving a number `y` is equivalent to giving a range `{ min: -y, max: 0 }`.|
+| `particleRotationDegrees` | `Number`                                                                                                   | 360                                                                                                                                                                                                                                                                                | Rotation arc in degrees. Set to 0 to keep pieces upright. |
+| `particleRotationSpeed` | `Number`                                                                                                   | 1                                                                                                                                                                                                                                                                                  | Spin and flip speed from 0 (paused) to 1 (normal). |
 | `colors`             | `String[]`                                                                                                 | `['#f44336'`</br>`'#e91e63'`</br>`'#9c27b0'`</br>`'#673ab7'`</br>`'#3f51b5'`</br>`'#2196f3'`</br>`'#03a9f4'`</br>`'#00bcd4'`</br>`'#009688'`</br>`'#4CAF50'`</br>`'#8BC34A'`</br>`'#CDDC39'`</br>`'#FFEB3B'`</br>`'#FFC107'`</br>`'#FF9800'`</br>`'#FF5722'`</br>`'#795548']`</br> | All available Colors for the confetti pieces.                         |
 | `opacity`            | `Number`                                                                                                   | 1.0                                                                                                                                                                                                                                                                                |                                                                       |
 | `recycle`            | `Bool`                                                                                                     | true                                                                                                                                                                                                                                                                               | Keep spawning confetti after `numberOfPieces` pieces have been shown. |
@@ -64,7 +66,19 @@ export default () => {
 | `drawShape`          | `(context: CanvasRenderingContext2D) => void`                                                              | `undefined`                                                                                                                                                                                                                                                                        | See below                                                             |
 | `onConfettiComplete` | `(confetti: Confetti) => void`                                                                             | `undefined`                                                                                                                                                                                                                                                                        | Called when all confetti has fallen off-canvas.                       |
 
+## Particle rotation
 
+By default, particles spin and flip. Below 360°, they stay flat and rock
+through the specified arc. For example, the following settings let a custom
+shape tilt up to 30° to either side at half speed.
+
+```jsx
+<Confetti particleRotationDegrees={60} particleRotationSpeed={0.5} />
+```
+
+Use `particleRotationDegrees={0}` to keep shapes upright, or
+`particleRotationSpeed={0}` to freeze their current orientation. Both
+settings affect pieces already on screen and leave their motion unchanged.
 
 # `drawShape()`
 

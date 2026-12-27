@@ -44,6 +44,17 @@ export interface IConfettiOptions {
    */
   initialVelocityY: { min: number; max: number } | number
   /**
+   * At 360, pieces tumble freely. Smaller values rock flat pieces through
+   * the given arc, centered on upright. Use 0 to keep pieces upright.
+   * @default 360
+   */
+  particleRotationDegrees?: number
+  /**
+   * Multiplier for spin and flip speed, from 0 (paused) to 1 (normal).
+   * @default 1
+   */
+  particleRotationSpeed?: number
+  /**
    * Array of colors to choose from.
    */
   colors: string[]
@@ -120,6 +131,8 @@ export const confettiDefaults: Pick<
   gravity: 0.1,
   initialVelocityX: 4,
   initialVelocityY: 10,
+  particleRotationDegrees: 360,
+  particleRotationSpeed: 1,
   colors: [
     '#f44336',
     '#e91e63',

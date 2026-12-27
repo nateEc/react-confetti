@@ -86,6 +86,14 @@ const meta = {
         step: 0.001,
       },
     },
+    particleRotationDegrees: {
+      description: 'Rock through a centered arc, or tumble freely at 360°.',
+      control: { type: 'range', min: 0, max: 360, step: 1 },
+    },
+    particleRotationSpeed: {
+      description: 'Spin and flip speed, from paused to normal.',
+      control: { type: 'range', min: 0, max: 1, step: 0.01 },
+    },
     opacity: {
       control: {
         type: 'range',
@@ -124,6 +132,35 @@ export const Default: Story = {
     opacity: 1,
     initialVelocityX: 2,
     initialVelocityY: 2,
+    particleRotationDegrees: 360,
+    particleRotationSpeed: 1,
+  },
+}
+
+export const FallingLeaves: Story = {
+  render: (args) => (
+    <SizedConfetti
+      {...args}
+      colors={['#c35510', '#9d3618', '#c89121']}
+      drawShape={(ctx) => {
+        ctx.moveTo(0, -12)
+        ctx.bezierCurveTo(15, 1, 3, 8, 0, 8)
+        ctx.bezierCurveTo(-3, 8, -15, 1, 0, -12)
+        ctx.fill()
+        ctx.moveTo(0, 8)
+        ctx.lineTo(0, 12)
+        ctx.stroke()
+      }}
+    />
+  ),
+  args: {
+    numberOfPieces: 80,
+    gravity: 0.035,
+    wind: 0.01,
+    initialVelocityX: 1,
+    initialVelocityY: 1,
+    particleRotationDegrees: 90,
+    particleRotationSpeed: 0.3,
   },
 }
 

@@ -1,5 +1,5 @@
 import { IConfettiOptions } from './Confetti'
-import { degreesToRads, randomInt, randomRange } from './utils'
+import { clamp, degreesToRads, randomInt, randomRange } from './utils'
 
 export enum ParticleShape {
   Circle = 0,
@@ -79,7 +79,15 @@ export default class Particle {
   getOptions: () => IConfettiOptions
 
   update(elapsed: number) {
-    const { gravity, wind, friction, opacity, drawShape } = this.getOptions()
+    const {
+      gravity,
+      wind,
+      friction,
+      opacity,
+      drawShape,
+      particleRotationDegrees = 360,
+      particleRotationSpeed = 1,
+    } = this.getOptions()
     const frameTimeMultiplier = elapsed / DEFAULT_FRAME_TIME
     this.x += this.vx * frameTimeMultiplier
     this.y += this.vy * frameTimeMultiplier
@@ -99,15 +107,23 @@ export default class Particle {
       this.rotationDirection = RotationDirection.Positive
     }
 
+    const speed = clamp(particleRotationSpeed, 0, 1)
     const rotateDelta = 0.1 * this.rotationDirection * frameTimeMultiplier
 
-    this.rotateY += rotateDelta
-    this.angle += this.angularSpin
+    this.rotateY += rotateDelta * speed
+    this.angle += this.angularSpin * speed
     this.context.save()
     this.context.translate(this.x, this.y)
-    this.context.rotate(this.angle)
-    this.context.scale(1, this.rotateY)
-    this.context.rotate(this.angle)
+    if (particleRotationDegrees >= 360) {
+      this.context.rotate(this.angle)
+      this.context.scale(1, this.rotateY)
+      this.context.rotate(this.angle)
+    } else if (particleRotationDegrees > 0) {
+      // A flip would invert a shape even inside a small arc. Keep it flat
+      // and use its random phase to reverse smoothly at each end.
+      const halfArc = degreesToRads(particleRotationDegrees / 2)
+      this.context.rotate(Math.sin(this.angle) * halfArc)
+    }
     this.context.beginPath()
     this.context.fillStyle = this.color
     this.context.strokeStyle = this.color
